@@ -72,7 +72,7 @@ def four_in_a_row_horizontal(board):
         for r in range(board.shape[0]):
             cand = board[r,col:col+4]
             if is_same(cand) and cand[0]!=0:
-                return cand[0]
+                return int(cand[0])
     return 0
 
 # Step 7 - four_in_a_row_vertical
@@ -141,8 +141,16 @@ def board_is_full(board):
     
     return len(valid_moves(board))==0
 
-# Step 12 - is_terminal (not yet solved)
-# TODO: implement
+# Step 12 - is_terminal
+def is_terminal(board):
+    # TODO: return (done, winner) using check_winner and board_is_full.
+    
+    
+    winner = check_winner(board)
+
+    done = (winner!=0 and board_is_full(board))
+
+    return (done, winner)
 
 # Step 13 - other_player (not yet solved)
 # TODO: implement
