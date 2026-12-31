@@ -86,7 +86,7 @@ def four_in_a_row_vertical(board):
         for r in range(board.shape[0]-3):
             cand = board[r:r+4,col]
             if is_same(cand) and cand[0]!=0:
-                return cand[0]
+                return int(cand[0])
     return 0
 
 # Step 8 - four_in_a_row_diagonal_down_right
