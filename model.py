@@ -100,7 +100,7 @@ def four_in_a_row_diagonal_down_right(board):
         for c in range(board.shape[1]-3):
             cand = [board[r,c], board[r+1,c+1], board[r+2,c+2], board[r+3,c+3]]
             if is_same(cand) and cand[0]!=0:
-                return cand[0]
+                return int(cand[0])
     return 0
 
 # Step 9 - four_in_a_row_diagonal_up_right
