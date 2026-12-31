@@ -148,7 +148,7 @@ def is_terminal(board):
     
     winner = check_winner(board)
 
-    done = (winner!=0 and board_is_full(board))
+    done = (winner!=0 or board_is_full(board))
 
     return (done, winner)
 
