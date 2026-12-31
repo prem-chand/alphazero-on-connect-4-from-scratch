@@ -292,8 +292,16 @@ def masked_policy_logits(logits, mask):
     condition = torch.tensor(mask, dtype = torch.bool)
     return torch.where(condition, logits, -torch.inf)
 
-# Step 24 - masked_log_softmax (not yet solved)
-# TODO: implement
+# Step 24 - masked_log_softmax
+import torch
+
+def masked_log_softmax(logits, mask):
+    """Log-softmax of logits with illegal columns (mask=False) forced to -inf."""
+    # TODO: mask out illegal columns, then apply log-softmax over the last dim.
+    
+    lg = masked_policy_logits(logits, mask)
+
+    return torch.log_softmax(lg, dim=-1)
 
 # Step 25 - sample_action_from_policy (not yet solved)
 # TODO: implement
