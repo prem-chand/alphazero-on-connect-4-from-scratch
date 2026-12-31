@@ -383,8 +383,19 @@ def select_leaf(root, c_puct):
 
     return node
 
-# Step 32 - evaluate_with_network (not yet solved)
-# TODO: implement
+# Step 32 - evaluate_with_network
+def evaluate_with_network(net, state, to_play):
+    # TODO: run net on encoded state and return (masked priors np.ndarray (7,), value float)
+    
+    # raise ValueError(f"state: {state}")
+    board = board_to_torch_tensor(state, to_play)
+    mask = action_mask(state)
+
+    with torch.no_grad():
+        logits, value = policy_value_forward(net, board)
+        priors = torch.exp(masked_log_softmax(logits, mask)).squeeze(0).detach().numpy()
+    
+    return priors, float(value.detach())
 
 # Step 33 - expand_node (not yet solved)
 # TODO: implement
