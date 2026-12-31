@@ -200,8 +200,21 @@ def init_conv_backbone(in_channels=2, hidden_channels=16):
 
     return model
 
-# Step 18 - init_policy_head (not yet solved)
-# TODO: implement
+# Step 18 - init_policy_head
+import torch
+import torch.nn as nn
+
+def init_policy_head(hidden_channels=16, num_columns=7):
+    """Return an nn.Module mapping (B, hidden_channels, 6, 7) -> (B, num_columns) logits."""
+    # TODO: build a small policy head that projects backbone features to column logits
+    
+    model = nn.Sequential(
+        torch.nn.Conv2d(hidden_channels, 8, kernel_size=1),
+        torch.nn.Flatten(),   
+        torch.nn.Linear(8*6*7,num_columns)         
+    )
+
+    return model
 
 # Step 19 - init_value_head (not yet solved)
 # TODO: implement
