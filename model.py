@@ -61,8 +61,19 @@ def valid_moves(board):
             ls.append(j)
     return ls
 
-# Step 6 - four_in_a_row_horizontal (not yet solved)
-# TODO: implement
+# Step 6 - four_in_a_row_horizontal
+def four_in_a_row_horizontal(board):
+    # TODO: scan every row for four consecutive matching non-zero pieces horizontally
+    
+    def is_same(arr):
+        return arr[0]==arr[1]==arr[2]==arr[3]
+
+    for col in range(board.shape[1]-3):
+        for r in range(board.shape[0]):
+            cand = board[r,col:col+4]
+            if is_same(cand) and cand[0]!=0:
+                return cand[0]
+    return 0
 
 # Step 7 - four_in_a_row_vertical (not yet solved)
 # TODO: implement
