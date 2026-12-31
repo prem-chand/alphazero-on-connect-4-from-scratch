@@ -30,8 +30,16 @@ def column_top_row(board, column):
     idx = np.where(board[:,column]==0)[0][-1]
     return idx
 
-# Step 3 - drop_piece (not yet solved)
-# TODO: implement
+# Step 3 - drop_piece
+def drop_piece(board, column, player):
+    # TODO: place `player` in the lowest empty row of `column` and return the new board
+    
+    new_board = board.copy()
+    row = column_top_row(board, column)
+    if row==-1:
+        raise ValueError(f"invalid move")
+    new_board[row,column]=player
+    return new_board
 
 # Step 4 - column_full (not yet solved)
 # TODO: implement
