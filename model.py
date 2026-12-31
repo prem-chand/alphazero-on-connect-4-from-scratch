@@ -75,8 +75,19 @@ def four_in_a_row_horizontal(board):
                 return cand[0]
     return 0
 
-# Step 7 - four_in_a_row_vertical (not yet solved)
-# TODO: implement
+# Step 7 - four_in_a_row_vertical
+def four_in_a_row_vertical(board):
+    # TODO: scan every column for four consecutive matching non-zero pieces vertically
+    
+    def is_same(arr):
+        return arr[0]==arr[1]==arr[2]==arr[3]
+
+    for col in range(board.shape[1]):
+        for r in range(board.shape[0]-3):
+            cand = board[r:r+4,col]
+            if is_same(cand) and cand[0]!=0:
+                return cand[0]
+    return 0
 
 # Step 8 - four_in_a_row_diagonal_down_right (not yet solved)
 # TODO: implement
